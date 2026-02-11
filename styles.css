@@ -188,16 +188,87 @@ video, #pose-debug-canvas {
 }
 
 /* Responsive adjustments */
+/* Responsive adjustments */
 @media (max-width: 600px) {
+    #ui-layer {
+        padding: 10px;
+        flex-direction: column;
+    }
+
     .controls-panel {
         max-width: 100%;
-        font-size: 0.9rem;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.85); /* Darker for better contrast */
+        padding: 10px;
     }
-    h1 { font-size: 1.2rem; }
+
+    h1 { 
+        font-size: 1.2rem; 
+        margin-bottom: 5px;
+        display: inline-block;
+    }
+
+    .status-row {
+        margin-bottom: 10px;
+        gap: 5px;
+    }
+
+    button {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        flex-grow: 1; /* Bigger touch targets */
+    }
+
+    .metrics {
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+        gap: 5px;
+    }
+
+    .metric label {
+        font-size: 0.8rem;
+        opacity: 0.8;
+    }
+
+    /* Make video preview smaller but visible */
     .video-preview {
-        width: 100px;
-        height: 75px;
+        width: 80px;
+        height: 60px;
         bottom: 10px;
         right: 10px;
+        border-width: 1px;
+        opacity: 0.8;
+    }
+
+    /* Sliders ease of use */
+    input[type="range"] {
+        flex-grow: 1;
+        height: 20px; /* Taller for touch */
+    }
+
+    .setting-group {
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+    
+    .setting-group label {
+        width: 100%;
+        margin-bottom: 4px;
+    }
+    
+    .sm-btn {
+        padding: 6px 10px;
+    }
+
+    details {
+        margin-top: 5px;
+        padding-top: 5px;
+    }
+    
+    summary {
+        font-size: 1rem;
+        padding: 5px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 4px;
     }
 }
