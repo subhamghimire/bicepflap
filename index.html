@@ -1,0 +1,99 @@
+<!--
+Bicep Flappy Bird - Runs with Vanilla HTML/JS
+
+INSTRUCTIONS TO RUN:
+1. Open your terminal.
+2. Navigate to this directory.
+3. Run a simple HTTP server (required for webcam permissions).
+   - Python 3:  python -m http.server
+   - Python 2:  python -m SimpleHTTPServer
+   - Node:      npx http-server .
+4. Open your browser to http://localhost:8000
+5. Allow camera permissions when prompted.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicep Flappy Bird</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- MediaPipe Pose CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <h1>Bicep Flappy Bird</h1>
+            
+            <div class="controls-panel">
+                <div class="status-row">
+                    <span id="instruction-text">Curl to Flap!</span>
+                    <button id="start-btn">Start Camera & Game</button>
+                    <button id="restart-btn" style="display:none;">Play Again</button>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric">
+                        <label>State:</label>
+                        <span id="arm-state" class="state-neutral">WAITING</span>
+                    </div>
+                    <div class="metric">
+                        <label>Angle:</label>
+                        <span id="current-angle">0°</span>
+                        <div class="angle-bar-bg">
+                            <div id="angle-bar-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <label>Score:</label>
+                        <span id="score-display">0</span>
+                    </div>
+                </div>
+
+                <details open>
+                    <summary>Settings & Calibration</summary>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label>Arm:</label>
+                            <label><input type="radio" name="arm-side" value="left" checked> Left</label>
+                            <label><input type="radio" name="arm-side" value="right"> Right</label>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <label>Down Threshold (Rest): <span id="val-down">130°</span></label>
+                            <input type="range" id="slider-down" min="90" max="180" value="130">
+                            <button id="cal-down-btn" class="sm-btn">Set Current</button>
+                        </div>
+
+                        <div class="setting-group">
+                            <label>Up Threshold (Curl): <span id="val-up">100°</span></label>
+                            <input type="range" id="slider-up" min="20" max="140" value="100">
+                            <button id="cal-up-btn" class="sm-btn">Set Current</button>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Video Preview (Hidden by default or small) -->
+            <div class="video-preview">
+                <video id="input-video" playsinline></video>
+                <canvas id="pose-debug-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="game.js"></script>
+    <script src="pose.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

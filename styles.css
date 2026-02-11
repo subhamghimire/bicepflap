@@ -1,0 +1,203 @@
+:root {
+    --primary-color: #ffcc00;
+    --bg-color: #70c5ce; /* Sky blue */
+    --panel-bg: rgba(0, 0, 0, 0.7);
+    --text-color: #ffffff;
+    --accent-color: #ff5722;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #333;
+    overflow: hidden; /* Prevent scrolling */
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-color);
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas if needed, but we intercept for buttons */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+/* Enable pointer events on interactive UI elements */
+.controls-panel, .video-preview {
+    pointer-events: auto;
+}
+
+.controls-panel {
+    background-color: var(--panel-bg);
+    color: var(--text-color);
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 400px;
+    backdrop-filter: blur(5px);
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0 #000;
+}
+
+.status-row {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.sm-btn {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    background-color: #555;
+    margin-left: 5px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+}
+
+.angle-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #444;
+    border-radius: 4px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+#angle-bar-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.1s linear;
+}
+
+.state-neutral { color: #ccc; }
+.state-down { color: #f44336; } /* Red */
+.state-up { color: #4caf50; font-weight: bold; } /* Green */
+
+details {
+    margin-top: 10px;
+    border-top: 1px solid #555;
+    padding-top: 10px;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 5px;
+}
+
+.settings-grid {
+    display: grid;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+input[type="range"] {
+    width: 100px;
+}
+
+.video-preview {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 160px;
+    height: 120px;
+    background: #000;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+video, #pose-debug-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#angle-bar-fill.active {
+    background: #00ff00;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .controls-panel {
+        max-width: 100%;
+        font-size: 0.9rem;
+    }
+    h1 { font-size: 1.2rem; }
+    .video-preview {
+        width: 100px;
+        height: 75px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
